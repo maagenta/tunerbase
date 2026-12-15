@@ -25,3 +25,11 @@ foreach(t test_fft test_detection test_behaviour test_no_alloc)
         set_target_properties(${t} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
     endif()
 endforeach()
+
+# Real recordings, kept outside the repository: one WAV per note, named after
+# the note. Skipped (not failed) when the folder does not exist.
+set(TB_SAMPLES_DIR "${PROJECT_SOURCE_DIR}/guitar-samples" CACHE PATH "Folder with guitar_NN_<note>_<string>.wav recordings")
+tb_add_test(test_samples test_samples.cpp)
+set_target_properties(test_samples PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
+target_compile_definitions(test_samples PRIVATE TB_SAMPLES_DIR="${TB_SAMPLES_DIR}")
+set_tests_properties(test_samples PROPERTIES SKIP_RETURN_CODE 77)
