@@ -1,0 +1,7 @@
+version: "0.1.0"
+description: "Portable instrument tuning engine: note, cents and in-tune state from microphone audio."
+files:
+  exclude:
+    - "tests/**/*"
+    - "build*/**/*"
+    - "docs/**/*"
