@@ -151,4 +151,8 @@ Requires CMake 3.16+ and a C++17 compiler (tested with GCC 16 and Clang 23).
 
 ## License
 
-To be decided.
+Copyright 2026 TunerBase contributors.
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
+
+`cli/miniaudio.h` is a third-party file by David Reid, available as public domain or under MIT-0; it keeps its own license.

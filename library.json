@@ -1,6 +1,7 @@
 {
   "name": "TunerBase",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "description": "Portable instrument tuning engine: note, cents and in-tune state from microphone audio, with stable and smooth readings.",
   "keywords": ["tuner", "pitch", "audio", "guitar", "dsp"],
   "frameworks": ["arduino", "espidf"],

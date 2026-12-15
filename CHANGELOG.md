@@ -15,4 +15,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `tuner-cli`: a minimal command-line tuner using the microphone (`> A2  +1.2 cents`), with chromatic, guitar and bass modes. Audio capture through miniaudio v0.11.26 (public domain or MIT-0).
 - `wav_tuner` example to run the engine over WAV recordings; Arduino example (compiled against a stand-in core, not run on a board).
 - Packaging files for Arduino, PlatformIO and ESP-IDF (structure only, untested).
+- Apache License 2.0 (`LICENSE`).
 - Documentation: README (English, with a Spanish translation in `README-ES.md`), getting started, configuration, API reference, embedded guide, how it works, architecture and contributing guide.
