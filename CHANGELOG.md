@@ -19,6 +19,7 @@ The sections inside each version follow [Keep a Changelog](https://keepachangelo
 - Tests: public API in C, FFT against a direct DFT, accuracy over 6 rate configurations, behaviour scenarios, and a check that processing never allocates.
 - `test_samples`: checks detection against real guitar recordings, one WAV per note. The recordings are kept outside the repository, and the test is skipped without them.
 - `tuner-cli`: a minimal command-line tuner using the microphone (`> A2  +1.2 cents`), with chromatic, guitar and bass modes. Audio capture through miniaudio v0.11.26 (public domain or MIT-0).
+- `tuner-cli` ready to download from each GitHub release, for Linux, macOS, FreeBSD, OpenBSD and NetBSD.
 - `wav_tuner` example to run the engine over WAV recordings; Arduino example (compiled against a stand-in core, not run on a board).
 - Packaging files for Arduino, PlatformIO and ESP-IDF (structure only, untested).
 - Apache License 2.0 (`LICENSE`).

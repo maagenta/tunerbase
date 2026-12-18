@@ -1,0 +1,124 @@
+name: Release
+
+# Pushing a tag such as v0.1.0 builds and tests TunerBase on Linux, macOS, FreeBSD, OpenBSD and
+# NetBSD. Only if everything passes, it publishes the GitHub release with tuner-cli for each one.
+# Started by hand ("Run workflow"), it does the same but publishes nothing: a rehearsal.
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag is the number in VERSION
+        if: github.event_name == 'push'
+        run: |
+          if [ "$GITHUB_REF_NAME" != "v$(cat VERSION)" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME, VERSION says $(cat VERSION)"
+            exit 1
+          fi
+      - run: scripts/check-versions.sh
+
+  native:
+    name: ${{ matrix.platform }}
+    needs: version
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          # The oldest Ubuntu available: a program built on it also runs on newer systems.
+          - { platform: linux-x86_64, runner: ubuntu-22.04 }
+          - { platform: linux-arm64, runner: ubuntu-22.04-arm }
+          - { platform: macos-universal, runner: macos-15 }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build, test and pack
+        run: scripts/build-release.sh ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.platform }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  # GitHub has no BSD machines: these run in a virtual machine inside an Ubuntu one.
+  bsd:
+    name: ${{ matrix.os }}-x86_64
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        include:
+          - { os: freebsd, version: "15.1" }
+          - { os: openbsd, version: "7.9" }
+          - { os: netbsd, version: "11.0" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Start the ${{ matrix.os }} VM
+        uses: cross-platform-actions/action@e0b9770014ba65d5e0815f15b74031c3a635f641 # v1.6.0
+        with:
+          operating_system: ${{ matrix.os }}
+          version: ${{ matrix.version }}
+          architecture: x86-64
+          memory: 4G
+          cpu_count: 2
+          shell: sh
+      - name: Build, test and pack
+        shell: cpa.sh {0}
+        run: |
+          set -e
+          case "$(uname -s)" in
+            FreeBSD) sudo pkg install -y cmake ;;
+            OpenBSD) sudo pkg_add -I cmake ;;
+            NetBSD)
+              export PATH=/usr/pkg/bin:/usr/pkg/sbin:$PATH
+              sudo pkg_add pkgin || true
+              sudo pkgin -y install cmake
+              ;;
+          esac
+          scripts/build-release.sh ${{ matrix.os }}-x86_64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}-x86_64
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    if: github.event_name == 'push'
+    needs: [native, bsd]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Take the notes from CHANGELOG.md
+        run: |
+          awk -v v="$(cat VERSION)" '
+            /^## / { on = (index($0, "## " v " ") == 1); next }
+            on
+          ' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.tar.gz \
+            --verify-tag --title "TunerBase $(cat VERSION)" --notes-file notes.md

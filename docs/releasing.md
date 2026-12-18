@@ -65,15 +65,22 @@ With version 0.2.0 as the example:
 
 4. Commit.
 5. If this version goes to a package registry, rehearse it before tagging: build the package from a clean clone and look at the files inside. A published version cannot be replaced, so a mistake found later costs another version.
-6. Tag the commit and push both:
+6. Push the commit and rehearse the release: on GitHub, **Actions → Release → Run workflow**. It builds and tests on every system, and publishes nothing.
+
+   ```sh
+   git push origin master
+   ```
+
+7. Tag the commit and push the tag:
 
    ```sh
    git tag -a v0.2.0 -m "TunerBase 0.2.0"
-   git push origin master v0.2.0
+   git push origin v0.2.0
    ```
 
-7. Publish. The notes of a GitHub release are copied from the section in `CHANGELOG.md`.
-8. Run `scripts/check-versions.sh` again. Now nothing should be missing.
+   The tag starts [`release.yml`](../.github/workflows/release.yml), which runs the tests on Linux, macOS, FreeBSD, OpenBSD and NetBSD. If all of them pass, it publishes the GitHub release, with `tuner-cli` for each system and the notes from `CHANGELOG.md`. If anything fails, nothing is published. `test_samples` is always skipped there, because the recordings are not in the repository: run it on your computer.
+8. If this version goes to a package registry, publish it there.
+9. Run `scripts/check-versions.sh` again. Now nothing should be missing.
 
 ## Start the next version
 
