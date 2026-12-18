@@ -93,4 +93,4 @@ Code, comments, documentation, commit messages and issues are in English.
 
 ## Versions
 
-TunerBase follows [Semantic Versioning](https://semver.org): the major number changes only when the public C API or its behaviour changes incompatibly. Every release is recorded in `CHANGELOG.md`, following [Keep a Changelog](https://keepachangelog.com).
+TunerBase follows [Semantic Versioning](https://semver.org): the major number changes only when the public C API or its behaviour changes incompatibly. Until version 1.0, such a change raises the minor number instead. The current version is in `VERSION`, and every change is recorded in `CHANGELOG.md` as it is made. [docs/releasing.md](docs/releasing.md) explains how to publish a release and start the next version.

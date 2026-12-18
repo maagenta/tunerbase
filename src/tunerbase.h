@@ -19,6 +19,7 @@
 extern "C" {
 #endif
 
+/* Repeats the number in VERSION: see docs/releasing.md. */
 #define TB_VERSION_MAJOR 0
 #define TB_VERSION_MINOR 1
 #define TB_VERSION_PATCH 0

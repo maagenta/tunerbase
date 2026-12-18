@@ -6,7 +6,7 @@
 
 TunerBase detects which note is sounding and how many cents it is off. Its readings are **stable and smooth**: no flickering, no octave jumps, and a fast response when you move to another string. It is written in C++17 behind a C API, so the same engine runs on the web, on mobile, on the desktop and on microcontrollers.
 
-> **Status: version 0.1.0, in development.** The core and the C API are implemented and tested on Linux with synthetic signals. Not yet tested on microcontrollers or with real recordings; bindings for other languages are not written yet. The API may change until version 1.0.
+> **Status:** the core and the C API are implemented and tested on Linux with synthetic signals. Not yet tested on microcontrollers or with real recordings; bindings for other languages are not written yet. The API may change until version 1.0.
 
 ---
 
@@ -97,6 +97,7 @@ See [cli/README.md](cli/README.md).
 | [Architecture](docs/architecture.md) | internal classes, public and private members, for contributors |
 | [Contributing](CONTRIBUTING.md) | code and documentation conventions |
 | [Changelog](CHANGELOG.md) | changes per version |
+| [Releasing](docs/releasing.md) | version numbers, and how to publish a release |
 
 ## Design in one paragraph
 
@@ -116,6 +117,8 @@ tunerbase/
     desktop/wav_tuner.c     runs the engine over a WAV file
     arduino/BasicTuner/     Arduino example
   docs/                     documentation (Markdown)
+  scripts/                  version check
+  VERSION                   the version number
   CMakeLists.txt            desktop build and ESP-IDF component
   idf_component.yml         ESP-IDF component
   library.properties        Arduino library

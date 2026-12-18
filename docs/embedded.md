@@ -1,6 +1,6 @@
 # Embedded guide
 
-> **Status: version 0.1.0.** The library has **not been built or run on any microcontroller yet**. Memory figures are measured (they do not depend on the CPU); CPU figures for microcontrollers are estimates. The core is built on the desktop with the same restrictions a microcontroller imposes.
+> **Status:** the library has **not been built or run on any microcontroller yet**. Memory figures are measured (they do not depend on the CPU); CPU figures for microcontrollers are estimates. The core is built on the desktop with the same restrictions a microcontroller imposes.
 
 TunerBase is designed so that running it on a microcontroller needs no changes to the core: only an audio capture routine and, optionally, an optimized FFT backend.
 

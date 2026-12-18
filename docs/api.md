@@ -1,6 +1,6 @@
 # API reference
 
-> **Status: version 0.1.0.** Implemented and tested on Linux. Until version 1.0, names and signatures may still change.
+> **Status:** implemented and tested on Linux. Until version 1.0, names and signatures may still change.
 
 Everything public is declared in a single header:
 

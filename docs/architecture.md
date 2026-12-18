@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status: version 0.1.0, in development.** This page describes the code as it is. Keep it in step with every internal change (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
+> This page describes the code as it is. Keep it in step with every internal change (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 This page is for people who **modify** TunerBase. To **use** the library, see the [API reference](api.md), which covers only the public C API.
 

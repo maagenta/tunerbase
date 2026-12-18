@@ -1,6 +1,6 @@
 # Configuration
 
-> **Status: version 0.1.0.** Defaults are provisional and will be adjusted with testing on real recordings.
+> **Status:** defaults are provisional and will be adjusted with testing on real recordings.
 
 An engine is configured once, when it is created, with a `tb_config`. Always start from the defaults and change only what you need:
 

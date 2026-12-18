@@ -6,7 +6,7 @@
 
 TunerBase detecta la nota que suena y cuántos cents está desafinada, con una lectura **estable y fluida**: no parpadea, no salta a la octava y responde rápido cuando cambias de cuerda. Está escrita en C++17 con una API en C, para usar el mismo motor en web, móvil, escritorio y microcontroladores.
 
-> **Estado: versión 0.1.0, en desarrollo.** El núcleo y la API en C están implementados y probados en Linux con señales sintéticas. Todavía no se han probado en microcontroladores ni con grabaciones reales, y faltan los bindings para otros lenguajes. La API puede cambiar hasta la versión 1.0.
+> **Estado:** el núcleo y la API en C están implementados y probados en Linux con señales sintéticas. Todavía no se han probado en microcontroladores ni con grabaciones reales, y faltan los bindings para otros lenguajes. La API puede cambiar hasta la versión 1.0.
 
 ---
 
@@ -99,6 +99,7 @@ La documentación está en inglés.
 | [Architecture](docs/architecture.md) | clases internas con sus miembros públicos y privados, para quien modifica la librería |
 | [Contributing](CONTRIBUTING.md) | convenciones de código y de documentación |
 | [Changelog](CHANGELOG.md) | cambios en cada versión |
+| [Releasing](docs/releasing.md) | números de versión y cómo publicar una nueva |
 
 ## El diseño en un párrafo
 
@@ -118,6 +119,8 @@ tunerbase/
     desktop/wav_tuner.c     pasa el motor por un archivo WAV
     arduino/BasicTuner/     ejemplo Arduino
   docs/                     documentación (Markdown)
+  scripts/                  comprobación de la versión
+  VERSION                   el número de versión
   CMakeLists.txt            compilación de escritorio y componente ESP-IDF
   idf_component.yml         componente ESP-IDF
   library.properties        librería Arduino

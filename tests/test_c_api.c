@@ -159,7 +159,8 @@ static void test_needle(void) {
 }
 
 static void test_utilities(void) {
-    CHECK(strcmp(tb_version(), "0.1.0") == 0, "version string");
+    CHECK(strcmp(tb_version(), TB_EXPECTED_VERSION) == 0,
+          "tunerbase.h says %s, VERSION says %s", tb_version(), TB_EXPECTED_VERSION);
     CHECK(strcmp(tb_status_string(TB_ERR_INVALID_CONFIG), "invalid configuration") == 0, "status text");
     CHECK(strcmp(tb_status_string(-99), "unknown status") == 0, "unknown status");
 }

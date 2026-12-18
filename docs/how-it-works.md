@@ -1,6 +1,6 @@
 # How it works
 
-> **Status: version 0.1.0.** Constants marked *provisional* are starting values, to be confirmed or changed by testing with real recordings.
+> **Status:** constants marked *provisional* are starting values, to be confirmed or changed by testing with real recordings.
 
 A tuner has two jobs: find the pitch of a string, and show it in a way that a person can follow. The first is signal processing; the second is mostly about **stability**. Most of the work in TunerBase goes into the second.
 

@@ -8,6 +8,8 @@ endfunction()
 tb_add_test(test_c_api test_c_api.c)
 set_target_properties(test_c_api PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
 target_compile_options(test_c_api PRIVATE -Wall -Wextra -Wpedantic)
+# The number in VERSION, to check that tunerbase.h says the same.
+target_compile_definitions(test_c_api PRIVATE TB_EXPECTED_VERSION="${PROJECT_VERSION}")
 
 tb_add_test(test_fft test_fft.cpp)
 tb_add_test(test_detection test_detection.cpp)

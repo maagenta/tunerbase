@@ -1,6 +1,6 @@
 # Getting started
 
-> **Status: version 0.1.0.** Built and tested on Linux. Bindings for other languages are not available yet.
+> **Status:** built and tested on Linux. Bindings for other languages are not available yet.
 
 This guide builds a minimal chromatic tuner on a desktop computer, then shows the changes for string mode, for drawing a smooth needle and for using the engine from an audio callback.
 

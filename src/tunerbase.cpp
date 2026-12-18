@@ -137,7 +137,12 @@ tb_status tb_set_reference_hz(tb_t *t, float a4_hz) {
     return t->engine.set_reference_hz(a4_hz);
 }
 
-const char *tb_version(void) { return "0.1.0"; }
+#define TB_TEXT_(x) #x
+#define TB_TEXT(x) TB_TEXT_(x)
+
+const char *tb_version(void) {
+    return TB_TEXT(TB_VERSION_MAJOR) "." TB_TEXT(TB_VERSION_MINOR) "." TB_TEXT(TB_VERSION_PATCH);
+}
 
 const char *tb_status_string(int status) {
     switch (status) {

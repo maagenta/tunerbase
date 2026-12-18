@@ -13,7 +13,11 @@ if(ESP_PLATFORM)
 endif()
 
 # ---- Regular CMake project --------------------------------------------------
-project(tunerbase VERSION 0.1.0 LANGUAGES C CXX)
+# The version is written in VERSION; project() takes only the numbers, without -dev.
+file(STRINGS VERSION TB_VERSION_TEXT LIMIT_COUNT 1)
+string(REGEX REPLACE "-dev$" "" TB_VERSION_TEXT "${TB_VERSION_TEXT}")
+project(tunerbase VERSION ${TB_VERSION_TEXT} LANGUAGES C CXX)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS VERSION)
 
 set(TB_FFT "portable" CACHE STRING "FFT backend: portable")
 set_property(CACHE TB_FFT PROPERTY STRINGS portable)
