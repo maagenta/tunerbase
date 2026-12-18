@@ -126,3 +126,6 @@ Sessionx.vim
 .netrwhist
 tags
 [._]*.un~
+
+# --- Personal TMP files ---------------------------------------------------------
+_temp_*
